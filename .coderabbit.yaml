@@ -55,6 +55,11 @@ reviews:
           geometry, or performance data (thrust, Isp, pressures, flow rates). Ask for removal.
         - No SpaceX logos, flags or markings, and no copied photos committed to the repository (links are fine).
         - No personal email addresses, tokens or credentials anywhere.
+        Check the pull request description too:
+        - every added or changed dimension has a public source or a documented photo measurement;
+        - any change under cad/ or site/models/ includes an image (a render or screenshot);
+        - the title says in plain words what changes, e.g. "Booster: add the V3 grid fins at their measured size".
+        Ask for what is missing. Treat engine internals, performance data, or leaked material as a blocking problem.
         Don't comment on style that tools already handle. Be kind to first-time contributors.
 
     - path: "reference/dimensions.toml"
@@ -98,32 +103,6 @@ reviews:
       instructions: |
         The community bot. Every handler must be idempotent (the scheduled run repeats them), never
         check out pull request code, and keep its tests in bot.test.js passing and up to date.
-
-  pre_merge_checks:
-    title:
-      mode: warning
-      requirements: >-
-        Says in plain words what changes, understandable without reading the issue,
-        e.g. "Booster: add the V3 grid fins at their measured size".
-    description:
-      mode: warning
-    custom_checks:
-      - name: Sources for new sizes
-        mode: warning
-        instructions: >-
-          If the pull request adds or changes any dimension (in reference/dimensions.toml or in a model),
-          the description must give a public source or a documented photo measurement for each one.
-          Pass if no dimension changed.
-      - name: Render for model changes
-        mode: warning
-        instructions: >-
-          If the pull request changes files under cad/ or site/models/, the description must include an
-          image (a render or screenshot). Pass if no such files changed.
-      - name: Outer shape only
-        mode: error
-        instructions: >-
-          Fail if the pull request adds engine internals, propulsion details or performance data, or
-          leaked or proprietary material. Otherwise pass.
 
   tools:
     ruff:
