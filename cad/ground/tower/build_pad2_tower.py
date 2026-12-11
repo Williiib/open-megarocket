@@ -34,6 +34,7 @@ def step(command: str, **params) -> dict:
 
 
 CHOPSTICK_OPEN_DEG = 60  # PROVISIONAL
+CHOPSTICK_TRACK_H = 500  # mm, PROVISIONAL
 
 PARAMS = [
     ("tower_height", mm("tower.height"), "reference: tower.height"),
@@ -52,6 +53,8 @@ PARAMS = [
     ("chopstick_width", "2500 mm", "PROVISIONAL: arm width"),
     ("chopstick_clearance", "750 mm", "PROVISIONAL: gap between an arm and the booster hull"),
     ("chopstick_open_angle", f"{CHOPSTICK_OPEN_DEG} deg", "PROVISIONAL: how far each arm swings open from the catch position"),
+    ("chopstick_track_width", "800 mm", "PROVISIONAL: width of the track on top of each arm"),
+    ("chopstick_track_height", f"{CHOPSTICK_TRACK_H} mm", "PROVISIONAL: height of the track on top of each arm"),
 ]
 
 G = "-launch_mount_height"                      # ground level
@@ -59,7 +62,8 @@ CL = "(tower_width / 2 - tower_column / 2)"      # column centre line, from towe
 SPAN = "(tower_width - tower_column)"            # column centre to column centre
 RISE = "(tower_section_height - 900 mm)"         # diagonal rise in one section
 DIAG = f"sqrt({SPAN} * {SPAN} + {RISE} * {RISE})"
-ARM_TOP = "booster_length - grid_fin_drop - grid_fin_thickness / 2"   # under the fins
+FIN_BOTTOM = "booster_length - grid_fin_drop - grid_fin_thickness / 2"
+ARM_TOP = f"{FIN_BOTTOM} - chopstick_track_height"   # the tracks on top reach the fins
 
 steps = [step("parameters.add", name=n, expression=e, comment=c,
                **({"unit": ""} if n == "tower_section_count" else {}))
@@ -138,7 +142,7 @@ for name, y in zip(ARMS, ("vehicle_diameter / 2 + chopstick_clearance",
 
 # lattice windows through both arms (sketch on XZ: sketch y = -world z)
 zc = (ref["booster.length"]["value"] - ref["booster.grid_fin_drop"]["value"]
-      - ref["booster.grid_fin_thickness"]["value"] / 2)
+      - ref["booster.grid_fin_thickness"]["value"] / 2 - CHOPSTICK_TRACK_H)   # ARM_TOP
 x0 = -(ref["vehicle.diameter"]["value"] / 2 + 3500) + 500
 x1 = ref["tower.offset"]["value"] - ref["tower.width"]["value"] / 2 - 1500 - 500
 steps += [
@@ -149,6 +153,14 @@ steps += [
          shape="square", size=1300, web=350, angle="45 deg", through_all=True,
          direction="symmetric", clip="snap", targets=ARMS),
 ]
+
+# tracks along the top of each arm, centred on its width; the grid fins rest on them
+ARM_MID_Y = "vehicle_diameter / 2 + chopstick_clearance + chopstick_width / 2"
+for name, sy in zip(ARMS, ("", "-")):
+    steps.append(step("solid.box", name=f"{name} track", length=ARM_LEN,
+                      width="chopstick_track_width", height="chopstick_track_height",
+                      corner=[ARM_X0, f"{sy}({ARM_MID_Y}) - chopstick_track_width / 2", ARM_TOP],
+                      operation="join", targets=[name]))
 
 # ---- ship quick disconnect arm ---------------------------------------------
 steps.append(step("solid.box", name="Ship QD arm", body_name="Ship QD arm",

@@ -36,8 +36,8 @@ Outer shapes only, good enough to print a recognisable display model.
 
 - [x] Launch tower with catch arms (prototype v0.1)
 - [x] Orbital launch mount (prototype v0.1)
-- [x] Arms as a moving joint (open / closed)
-- [ ] Carriage travel, arm tracks, booster QD and hold-down clamps, deluge deck
+- [x] Arms as a moving joint (open / closed), with tracks on top
+- [ ] Carriage travel, booster QD and hold-down clamps, deluge deck
 - [ ] Diorama kit
 
 ## Milestone 4 — Starbase production site

@@ -114,6 +114,22 @@
    }
   },
   {
+   "command": "parameters.add",
+   "params": {
+    "name": "chopstick_track_width",
+    "expression": "800 mm",
+    "comment": "PROVISIONAL: width of the track on top of each arm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "chopstick_track_height",
+    "expression": "500 mm",
+    "comment": "PROVISIONAL: height of the track on top of each arm"
+   }
+  },
+  {
    "command": "solid.box",
    "params": {
     "name": "Tower column 1",
@@ -504,7 +520,7 @@
     "center": [
      "tower_offset",
      0,
-     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - 2500 mm"
+     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - chopstick_track_height - 2500 mm"
     ],
     "operation": "new"
    }
@@ -519,7 +535,7 @@
     "center": [
      "tower_offset",
      0,
-     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - 2500 mm"
+     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - chopstick_track_height - 2500 mm"
     ],
     "operation": "cut",
     "targets": [
@@ -538,7 +554,7 @@
     "corner": [
      "-(vehicle_diameter / 2 + 3500 mm)",
      "vehicle_diameter / 2 + chopstick_clearance",
-     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - chopstick_depth"
+     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - chopstick_track_height - chopstick_depth"
     ],
     "operation": "new"
    }
@@ -554,7 +570,7 @@
     "corner": [
      "-(vehicle_diameter / 2 + 3500 mm)",
      "-(vehicle_diameter / 2 + chopstick_clearance + chopstick_width)",
-     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - chopstick_depth"
+     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - chopstick_track_height - chopstick_depth"
     ],
     "operation": "new"
    }
@@ -571,11 +587,11 @@
    "params": {
     "p0": [
      -7500.0,
-     -62450.0
+     -61950.0
     ],
     "p1": [
      14000.0,
-     -59750.0
+     -59250.0
     ]
    }
   },
@@ -597,6 +613,42 @@
     "clip": "snap",
     "targets": [
      "Chopstick arm +Y",
+     "Chopstick arm -Y"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Chopstick arm +Y track",
+    "length": "tower_offset - tower_width / 2 - 1500 mm + vehicle_diameter / 2 + 3500 mm",
+    "width": "chopstick_track_width",
+    "height": "chopstick_track_height",
+    "corner": [
+     "-(vehicle_diameter / 2 + 3500 mm)",
+     "(vehicle_diameter / 2 + chopstick_clearance + chopstick_width / 2) - chopstick_track_width / 2",
+     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - chopstick_track_height"
+    ],
+    "operation": "join",
+    "targets": [
+     "Chopstick arm +Y"
+    ]
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Chopstick arm -Y track",
+    "length": "tower_offset - tower_width / 2 - 1500 mm + vehicle_diameter / 2 + 3500 mm",
+    "width": "chopstick_track_width",
+    "height": "chopstick_track_height",
+    "corner": [
+     "-(vehicle_diameter / 2 + 3500 mm)",
+     "-(vehicle_diameter / 2 + chopstick_clearance + chopstick_width / 2) - chopstick_track_width / 2",
+     "booster_length - grid_fin_drop - grid_fin_thickness / 2 - chopstick_track_height"
+    ],
+    "operation": "join",
+    "targets": [
      "Chopstick arm -Y"
     ]
    }
@@ -871,7 +923,7 @@
      "point": [
       14500.0,
       7750.0,
-      61100.0
+      60600.0
      ],
      "z": [
       0,
@@ -884,7 +936,7 @@
      "point": [
       14500.0,
       7750.0,
-      61100.0
+      60600.0
      ],
      "z": [
       0,
@@ -911,7 +963,7 @@
      "point": [
       14500.0,
       -7750.0,
-      61100.0
+      60600.0
      ],
      "z": [
       0,
@@ -924,7 +976,7 @@
      "point": [
       14500.0,
       -7750.0,
-      61100.0
+      60600.0
      ],
      "z": [
       0,
