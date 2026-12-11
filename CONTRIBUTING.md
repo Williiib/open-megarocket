@@ -84,8 +84,9 @@ New to measuring? Follow [docs/guides/measuring-from-photos.md](docs/guides/meas
 2. Write the title for someone who hasn't read the issue: what changes, in plain words. `Booster: add the V3 grid fins at their measured size`, not `fins update`.
 3. Fill in the template: what changed, a **render or screenshot** for any model change, the **public source** for every new or changed size, and `Closes #N`.
 4. The checks run automatically. A maintainer may need to approve them once for your first pull request. If one fails, its log says what to fix.
-5. A maintainer of that area reviews it (see [.github/CODEOWNERS](.github/CODEOWNERS)). Expect questions about sources; that's normal, not a rejection.
-6. Once it's approved and green, a maintainer merges it, and you appear in the contributors list.
+5. **CodeRabbit**, an AI reviewer, comments within a few minutes: a summary and suggestions checked against the project rules. Its comments are advice; reply to it like a person (`@coderabbitai` answers questions), and resolve what you've handled.
+6. A maintainer of that area reviews it (see [.github/CODEOWNERS](.github/CODEOWNERS)). Expect questions about sources; that's normal, not a rejection.
+7. Once it's approved and green, a maintainer merges it, and you appear in the contributors list.
 
 The bot labels each pull request by the area it changes, which also sorts it into the release notes.
 

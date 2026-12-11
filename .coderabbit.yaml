@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# CodeRabbit: AI review of every pull request, free for open-source repositories.
+# It is a helper, not a gate: a maintainer still approves and merges.
+# Reference: https://docs.coderabbit.ai/reference/configuration
+language: en-US
+tone_instructions: >-
+  Friendly and short. Many contributors are new to GitHub and CAD: explain why, suggest the fix,
+  and thank them. Plain English, no jargon.
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  poem: false
+  in_progress_fortune: false
+  estimate_code_review_effort: false
+  suggested_reviewers: false
+  suggested_labels: false   # the community bot labels pull requests from their paths
+  related_prs: true
+  related_issues: true
+  assess_linked_issues: true
+
+  auto_review:
+    enabled: true
+    drafts: false
+    auto_incremental_review: false   # review when opened or marked ready, or on "@coderabbitai review"
+    base_branches: ["main"]
+    ignore_title_keywords: ["WIP", "claim:"]
+    ignore_usernames: ["dependabot[bot]", "github-actions[bot]"]
+
+  # Generated or binary files: review the generators and reference data instead.
+  path_filters:
+    - "!**/*.sc"
+    - "!**/*.glb"
+    - "!**/*.step"
+    - "!**/*.stl"
+    - "!**/*.3mf"
+    - "!**/*.png"
+    - "!**/*.gif"
+    - "!**/*.jpg"
+    - "!cad/**/*.json"
+    - "!LICENSES/**"
+
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Open Megarocket is a community 3D replica of Starship, its launch tower and its factory,
+        built only from public information. Enforce the project rules (CONTRIBUTING.md, SOURCING.md, SAFETY.md):
+        - Public sources only. Flag any size with no public source, and any mention of leaked,
+          proprietary, internal or paywalled material.
+        - Outer shape only. Flag engine internals, propulsion details, injector or turbopump
+          geometry, or performance data (thrust, Isp, pressures, flow rates). Ask for removal.
+        - No SpaceX logos, flags or markings, and no copied photos committed to the repository (links are fine).
+        - No personal email addresses, tokens or credentials anywhere.
+        Don't comment on style that tools already handle. Be kind to first-time contributors.
+
+    - path: "reference/dimensions.toml"
+      instructions: |
+        The single source of truth for sizes, in millimetres. For every added or changed entry check:
+        - it has `value`, `unit`, `status` and either `source` (a public URL or citation) or `formula`;
+        - `status = "sourced"` only when the source states the number or the pull request shows a
+          documented photo measurement (known reference size, pixel counts); otherwise it must be
+          `"unverified"`;
+        - the value is plausible against neighbours (the hull is 9000 mm wide; booster ~72 m; ship ~52 m)
+          and the units are consistent. Point out values that look like feet or metres typed as mm.
+        Remind the author to re-run the generators and commit the regenerated .json scripts.
+
+    - path: "cad/**/build_*.py"
+      instructions: |
+        Generators read reference/dimensions.toml and write SolidCraft command scripts (.json).
+        Check: shared sizes come from the TOML through parameters (no hard-coded copies of reference
+        values); the shared frame is kept (mm, 1:1, z = 0 at the booster base and launch mount deck,
+        +Z up, +X toward the tower); bodies and features get descriptive names; output is
+        deterministic so the CI drift check passes.
+
+    - path: "cad/**"
+      instructions: |
+        Model changes need a render or screenshot in the pull request description and, ideally,
+        measured numbers (bounding box, volume, clearances to neighbouring parts). Ask for them if missing.
+
+    - path: "site/**"
+      instructions: |
+        The public website (GitHub Pages, no build step). Check accessibility (alt text, labels,
+        keyboard use, contrast), that nothing adds trackers, ads or third-party scripts beyond the
+        pinned three.js CDN, and that the page still works without WebGL (fallback image).
+
+    - path: ".github/workflows/**"
+      instructions: |
+        Security first. Flag pull_request_target, or any workflow that checks out or runs pull request
+        code with a write token or secrets; permissions broader than needed; unpinned third-party
+        actions from unknown publishers; and expressions that put untrusted input (titles, bodies,
+        branch names) straight into `run:` scripts.
+
+    - path: "scripts/community/**"
+      instructions: |
+        The community bot. Every handler must be idempotent (the scheduled run repeats them), never
+        check out pull request code, and keep its tests in bot.test.js passing and up to date.
+
+  pre_merge_checks:
+    title:
+      mode: warning
+      requirements: >-
+        Says in plain words what changes, understandable without reading the issue,
+        e.g. "Booster: add the V3 grid fins at their measured size".
+    description:
+      mode: warning
+    custom_checks:
+      - name: Sources for new sizes
+        mode: warning
+        instructions: >-
+          If the pull request adds or changes any dimension (in reference/dimensions.toml or in a model),
+          the description must give a public source or a documented photo measurement for each one.
+          Pass if no dimension changed.
+      - name: Render for model changes
+        mode: warning
+        instructions: >-
+          If the pull request changes files under cad/ or site/models/, the description must include an
+          image (a render or screenshot). Pass if no such files changed.
+      - name: Outer shape only
+        mode: error
+        instructions: >-
+          Fail if the pull request adds engine internals, propulsion details or performance data, or
+          leaked or proprietary material. Otherwise pass.
+
+  tools:
+    ruff:
+      enabled: true
+    shellcheck:
+      enabled: true
+    actionlint:
+      enabled: true
+    yamllint:
+      enabled: true
+    markdownlint:
+      enabled: false
+    gitleaks:
+      enabled: true
+
+chat:
+  auto_reply: true
