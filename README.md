@@ -108,4 +108,6 @@ The models are built in [SolidCraft](https://github.com/tangency-labs/solidcraft
 | Documentation, renders, reference data | [CC-BY-SA-4.0](LICENSES/CC-BY-SA-4.0.txt) |
 | Scripts and tooling (`scripts/`, `.github/`, `build_*.py`) | [MIT](LICENSES/MIT.txt) |
 
+The root [LICENSE](LICENSE) file holds the CERN-OHL-S-2.0 text, the licence of the models themselves, so GitHub can show it; the table above says which licence covers which files.
+
 By contributing, you agree that your contribution is released under these licences.
