@@ -67,7 +67,9 @@ Because every size flows from one file, a corrected measurement updates the stac
 - 🖨️ **Print a model** and share it with a *Print report* issue
 - 💬 **Talk** in [Discussions](https://github.com/Williiib/open-megarocket/discussions)
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Williiib/open-megarocket)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Williiib/open-megarocket) [![CodeRabbit reviews](https://img.shields.io/coderabbit/prs/github/Williiib/open-megarocket?labelColor=171717&color=FF570A&label=CodeRabbit+reviews)](https://coderabbit.ai)
+
+Every pull request gets a friendly first review from CodeRabbit, an AI reviewer that checks the project rules. A maintainer makes the final call.
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for the whole guide, and [GOVERNANCE.md](GOVERNANCE.md) for how regular contributors become maintainers.
 
