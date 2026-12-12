@@ -71,6 +71,7 @@ Commit the **editable source**: a generator script or a SolidCraft command scrip
 
 ```bash
 python3 scripts/check_dimensions.py                 # the reference file is valid
+python3 cad/engines/build_raptor.py
 python3 cad/stack/build_starship_v3.py              # regenerate the model scripts…
 python3 cad/ground/tower/build_pad2_tower.py
 git status                                          # …and commit any .json that changed
