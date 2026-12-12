@@ -51,6 +51,7 @@ jobs:
           python-version: "3.12"
       - name: Regenerate every model script from reference/dimensions.toml
         run: |
+          python3 cad/engines/build_raptor.py
           python3 cad/stack/build_starship_v3.py
           python3 cad/ground/tower/build_pad2_tower.py
       - name: Fail if a committed script is out of date

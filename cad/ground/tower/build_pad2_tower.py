@@ -174,7 +174,8 @@ steps += [
     step("solid.box", name="Launch mount deck", body_name="Launch mount",
          length="launch_mount_width", width="launch_mount_width", height="6000 mm",
          center=[0, 0, "-3000 mm"], operation="new"),
-    step("solid.cylinder", name="Launch mount opening", radius="vehicle_diameter / 2 - 500 mm",
+    # The booster's engines hang down into the opening (outer bells reach 4420 mm from the axis)
+    step("solid.cylinder", name="Launch mount opening", radius="vehicle_diameter / 2 - 30 mm",
          height="6002 mm", base=[0, 0, "-6001 mm"], operation="cut", targets=["Launch mount"]),
 ]
 for i, (sx, sy) in enumerate([(-1, -1), (1, -1), (1, 1), (-1, 1)], 1):
