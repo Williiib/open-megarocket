@@ -14,10 +14,13 @@ from __future__ import annotations
 import json
 import math
 import pathlib
+import sys
 import tomllib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = pathlib.Path(__file__).resolve().parent / "starship-v3"
+sys.path.insert(0, str(ROOT / "cad" / "engines"))
+from raptor import BASE_EXIT_DIAMETER, BASE_HEIGHT, combined_raptor_steps  # noqa: E402
 
 _raw = tomllib.loads((ROOT / "reference" / "dimensions.toml").read_text())
 ref = {f"{a}.{b}": v for a, sub in _raw.items() for b, v in sub.items()}
@@ -40,7 +43,8 @@ PARAMS = [
     ("ship_length", mm("ship.length"), "reference: ship.length"),
     ("ship_nosecone_length", mm("ship.nosecone_length"), "reference: ship.nosecone_length (PROVISIONAL)"),
     ("hot_stage_height", mm("booster.hot_stage_height"), "reference: booster.hot_stage_height (PROVISIONAL)"),
-    ("engine_bay_depth", "1800 mm", "PROVISIONAL: how far the engine bells sit recessed in the aft skirts"),
+    ("engine_bay_depth", "1800 mm", "PROVISIONAL: how far the ship's engine bells sit recessed in its aft skirt"),
+    ("booster_engine_recess", mm("booster.engine_recess"), "reference: booster.engine_recess (PROVISIONAL)"),
     ("grid_fin_span", mm("booster.grid_fin_span"), "reference: booster.grid_fin_span (PROVISIONAL)"),
     ("grid_fin_width", mm("booster.grid_fin_width"), "reference: booster.grid_fin_width (PROVISIONAL)"),
     ("grid_fin_thickness", mm("booster.grid_fin_thickness"), "reference: booster.grid_fin_thickness (PROVISIONAL)"),
@@ -132,18 +136,45 @@ stage1 += [
          radius="vehicle_diameter / 2", height="booster_length - hot_stage_height",
          base=[0, 0, 0], operation="new"),
     step("solid.cylinder", name="Booster engine bay", radius="vehicle_diameter / 2 - 150 mm",
-         height="engine_bay_depth + 1 mm", base=[0, 0, "-1 mm"], operation="cut",
+         height="booster_engine_recess + 1 mm", base=[0, 0, "-1 mm"], operation="cut",
          targets=["Booster hull"]),
     step("solid.cylinder", name="Booster thrust plate", body_name="Booster engines",
          radius="vehicle_diameter / 2 - 150 mm", height="100 mm",
-         base=[0, 0, "engine_bay_depth - 100 mm"], operation="new"),
+         base=[0, 0, "booster_engine_recess - 100 mm"], operation="new"),
 ]
-# 33 Raptor bells: 3 centre, 10 middle ring, 20 outer ring (exit diameter ~1.15 m here)
-BOOSTER_BELLS = ring(3, 700, 90) + ring(10, 2400, 18) + ring(20, 3720, 9)
-for i, (x, y) in enumerate(BOOSTER_BELLS, 1):
-    stage1.append(step("solid.cone", name=f"Booster bell {i}", radius=575, top_radius=260,
-                       height="engine_bay_depth - 100 mm", base=[x, y, 0],
-                       operation="join", targets=["Booster engines"]))
+# 33 Raptors hanging below the aft skirt: 3 centre, 10 middle ring, 20 outer ring.
+# One engine (cad/engines/raptor.py) is built at the origin, joined into one body,
+# copied to its ring and patterned. Each engine's side turbopump faces the centre,
+# except the 3 centre engines, which face outwards, so neighbours never touch.
+RAPTOR_SCALE = ref["booster.engine_exit_diameter"]["value"] / BASE_EXIT_DIAMETER
+RAPTOR_H = round(BASE_HEIGHT * RAPTOR_SCALE, 3)
+ENGINE_Z = f"booster_engine_recess - 100 mm - {RAPTOR_H} mm"   # nozzle exit plane
+ENGINE_RINGS = [  # (body, count, radius, phase in degrees, turn so the turbopump faces the centre)
+    ("Booster Raptor C", 3, ref["booster.engine_ring_radius_centre"]["value"], 90, 180),
+    ("Booster Raptor M", 10, ref["booster.engine_ring_radius_middle"]["value"], 18, 0),
+    ("Booster Raptor", 20, ref["booster.engine_ring_radius_outer"]["value"], 9, 0),
+]
+stage1 += combined_raptor_steps(step, RAPTOR_SCALE, prefix="Booster Raptor", body="Booster Raptor")
+BOOSTER_RAPTORS = []
+for body, count, radius, phase, turn in ENGINE_RINGS:
+    a = math.radians(phase)
+    move = dict(name=f"{body} place", bodies=["Booster Raptor"], angle=f"{phase + turn} deg",
+                translate=[round(radius * math.cos(a), 3), round(radius * math.sin(a), 3), ENGINE_Z])
+    if body != "Booster Raptor":
+        move.update(copy=True, body_name=body)
+    stage1.append(step("solid.move", **move))
+ENGINE_PLACEMENTS = {}  # body -> where it sits; scripts/instance_glb_engines.py reads this
+engine_z = ref["booster.engine_recess"]["value"] - 100 - RAPTOR_H
+for body, count, radius, phase, turn in ENGINE_RINGS:
+    stage1.append(step("solid.pattern.circular", name=f"{body} ring", bodies=[body], axis="Z", count=count))
+    for i in range(count):
+        name = body if i == 0 else f"{body} ({i + 1})"
+        BOOSTER_RAPTORS.append(name)
+        a = math.radians(phase + 360 * i / count)
+        ENGINE_PLACEMENTS[name] = {
+            "angle_deg": round((phase + turn + 360 * i / count) % 360, 6),
+            "translate_mm": [round(radius * math.cos(a), 3), round(radius * math.sin(a), 3), round(engine_z, 3)],
+        }
 
 # --------------------------------------------------------------------------
 # Stage 2: hot-stage ring with vents
@@ -273,7 +304,7 @@ stage6 = [
          color="#c9ced3", pbr={"metallic": 0.9, "roughness": 0.35, "dielectric_ior": 1.5}),
     step("appearance.assign", bodies=["Hot-stage ring"], color="#9ea4aa"),
     step("appearance.assign", bodies=["Grid fin", "Grid fin (2)", "Grid fin (3)"], color="#5f646a"),
-    step("appearance.assign", bodies=["Booster engines", "Ship engines"], color="#3d4045"),
+    step("appearance.assign", bodies=["Booster engines", "Ship engines"] + BOOSTER_RAPTORS, color="#3d4045"),
     step("appearance.assign", bodies=["Heat shield"], color="#1b1c1f"),
 ]
 
@@ -282,6 +313,8 @@ for name, steps in [("1-booster", stage1), ("2-hot-stage-ring", stage2),
                     ("3-grid-fins", stage3), ("4-ship", stage4),
                     ("5-flaps", stage5), ("6-heat-shield", stage6)]:
     (OUT / f"{name}.json").write_text(json.dumps({"commands": steps}, indent=1) + "\n", newline="\n")
+(OUT / "booster-engine-placements.json").write_text(
+    json.dumps({"reference": "Booster Raptor", "engines": ENGINE_PLACEMENTS}, indent=1) + "\n", newline="\n")
 all_steps = stage1 + stage2 + stage3 + stage4 + stage5 + stage6
 (OUT.parent / "starship-v3.json").write_text(json.dumps({"commands": all_steps}, indent=1) + "\n",
                                              newline="\n")

@@ -45,7 +45,15 @@
    "params": {
     "name": "engine_bay_depth",
     "expression": "1800 mm",
-    "comment": "PROVISIONAL: how far the engine bells sit recessed in the aft skirts"
+    "comment": "PROVISIONAL: how far the ship's engine bells sit recessed in its aft skirt"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "booster_engine_recess",
+    "expression": "600 mm",
+    "comment": "reference: booster.engine_recess (PROVISIONAL)"
    }
   },
   {
@@ -124,7 +132,7 @@
    "params": {
     "name": "Booster engine bay",
     "radius": "vehicle_diameter / 2 - 150 mm",
-    "height": "engine_bay_depth + 1 mm",
+    "height": "booster_engine_recess + 1 mm",
     "base": [
      0,
      0,
@@ -146,7 +154,565 @@
     "base": [
      0,
      0,
-     "engine_bay_depth - 100 mm"
+     "booster_engine_recess - 100 mm"
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Booster Raptor bell profile",
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      590.0,
+      0.0
+     ],
+     [
+      585.462,
+      136.154
+     ],
+     [
+      567.308,
+      344.923
+     ],
+     [
+      535.538,
+      562.769
+     ],
+     [
+      490.154,
+      780.615
+     ],
+     [
+      435.692,
+      980.308
+     ],
+     [
+      385.769,
+      1143.692
+     ],
+     [
+      358.538,
+      1216.308
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      358.538,
+      1216.308
+     ],
+     [
+      331.308,
+      1216.308
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     [
+      331.308,
+      1216.308
+     ],
+     [
+      358.538,
+      1143.692
+     ],
+     [
+      408.462,
+      980.308
+     ],
+     [
+      462.923,
+      780.615
+     ],
+     [
+      508.308,
+      562.769
+     ],
+     [
+      540.077,
+      344.923
+     ],
+     [
+      558.231,
+      136.154
+     ],
+     [
+      562.769,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      562.769,
+      0.0
+     ],
+     [
+      590.0,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "name": "Booster Raptor nozzle bell",
+    "body_name": "Booster Raptor nozzle bell",
+    "sketch": "Booster Raptor bell profile",
+    "axis": {
+     "type": "sketch_axis",
+     "axis": "y"
+    },
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Booster Raptor chamber profile",
+    "plane": {
+     "origin": [
+      0,
+      0,
+      0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0.0,
+      1924.308
+     ],
+     [
+      0.0,
+      1207.231
+     ],
+     [
+      358.538,
+      1207.231
+     ]
+    ]
+   }
+  },
+  {
+   "command": "sketch.spline.fit_point",
+   "params": {
+    "points": [
+     "l2.end",
+     [
+      344.923,
+      1270.769
+     ],
+     [
+      272.308,
+      1370.615
+     ],
+     [
+      195.154,
+      1452.308
+     ],
+     [
+      181.538,
+      1497.692
+     ],
+     [
+      213.308,
+      1561.231
+     ],
+     [
+      234.185,
+      1633.846
+     ],
+     [
+      234.185,
+      1770.0
+     ],
+     [
+      208.769,
+      1869.846
+     ],
+     [
+      167.923,
+      1924.308
+     ],
+     "l1.start"
+    ]
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.revolve",
+   "params": {
+    "name": "Booster Raptor chamber",
+    "body_name": "Booster Raptor chamber",
+    "sketch": "Booster Raptor chamber profile",
+    "axis": {
+     "type": "sketch_axis",
+     "axis": "y"
+    },
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "name": "Booster Raptor nozzle manifold",
+    "body_name": "Booster Raptor nozzle manifold",
+    "major": 367.615,
+    "minor": 40.846,
+    "center": [
+     0.0,
+     0,
+     1211.769
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "name": "Booster Raptor chamber ring low",
+    "body_name": "Booster Raptor chamber ring low",
+    "major": 237.815,
+    "minor": 31.769,
+    "center": [
+     0.0,
+     0,
+     1661.077
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "name": "Booster Raptor chamber ring high",
+    "body_name": "Booster Raptor chamber ring high",
+    "major": 243.262,
+    "minor": 36.308,
+    "center": [
+     0.0,
+     0,
+     1783.615
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor main powerhead",
+    "body_name": "Booster Raptor main powerhead",
+    "radius": 152.492,
+    "height": 499.231,
+    "base": [
+     0.0,
+     0.0,
+     1906.154
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor main flange 1",
+    "body_name": "Booster Raptor main flange 1",
+    "radius": 172.462,
+    "height": 99.846,
+    "base": [
+     0.0,
+     0.0,
+     2105.846
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor main flange 2",
+    "body_name": "Booster Raptor main flange 2",
+    "radius": 165.2,
+    "height": 90.769,
+    "base": [
+     0.0,
+     0.0,
+     2296.462
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Booster Raptor main ribs 1",
+    "length": 29.046,
+    "width": 27.231,
+    "height": 99.846,
+    "center": [
+     177.908,
+     0,
+     2155.769
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster Raptor main flange 1"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "name": "Booster Raptor main ribs 1 ring",
+    "features": [
+     "Booster Raptor main ribs 1"
+    ],
+    "count": 24,
+    "axis": {
+     "origin": [
+      0.0,
+      0,
+      0
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Booster Raptor main ribs 2",
+    "length": 29.046,
+    "width": 27.231,
+    "height": 90.769,
+    "center": [
+     170.646,
+     0,
+     2341.846
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster Raptor main flange 2"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "name": "Booster Raptor main ribs 2 ring",
+    "features": [
+     "Booster Raptor main ribs 2"
+    ],
+    "count": 24,
+    "axis": {
+     "origin": [
+      0.0,
+      0,
+      0
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor main cap",
+    "body_name": "Booster Raptor main cap",
+    "radius": 161.569,
+    "height": 27.231,
+    "base": [
+     0.0,
+     0.0,
+     2387.231
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor gimbal shaft",
+    "body_name": "Booster Raptor gimbal shaft",
+    "radius": 86.231,
+    "height": 236.0,
+    "base": [
+     0.0,
+     0.0,
+     2405.385
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Booster Raptor gimbal block",
+    "body_name": "Booster Raptor gimbal block",
+    "length": 326.769,
+    "width": 326.769,
+    "height": 136.154,
+    "center": [
+     0,
+     0,
+     2700.385
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.chamfer",
+   "params": {
+    "name": "Booster Raptor gimbal block chamfer",
+    "body": "Booster Raptor gimbal block",
+    "distance": 54.462,
+    "edges": [
+     [
+      0.0,
+      163.385,
+      2632.308
+     ],
+     [
+      0.0,
+      -163.385,
+      2632.308
+     ],
+     [
+      163.385,
+      0.0,
+      2632.308
+     ],
+     [
+      -163.385,
+      0.0,
+      2632.308
+     ]
+    ]
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor side pump lower",
+    "body_name": "Booster Raptor side pump lower",
+    "radius": 131.615,
+    "height": 544.615,
+    "base": [
+     -508.308,
+     0.0,
+     1488.615
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor side flange 1",
+    "body_name": "Booster Raptor side flange 1",
+    "radius": 156.123,
+    "height": 36.308,
+    "base": [
+     -508.308,
+     0.0,
+     1770.0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor side flange 2",
+    "body_name": "Booster Raptor side flange 2",
+    "radius": 156.123,
+    "height": 36.308,
+    "base": [
+     -508.308,
+     0.0,
+     1824.462
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.torus",
+   "params": {
+    "name": "Booster Raptor side pump ring",
+    "body_name": "Booster Raptor side pump ring",
+    "major": 145.231,
+    "minor": 49.923,
+    "center": [
+     -508.308,
+     0,
+     2078.615
     ],
     "operation": "new"
    }
@@ -154,595 +720,730 @@
   {
    "command": "solid.cone",
    "params": {
-    "name": "Booster bell 1",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
+    "name": "Booster Raptor side crown",
+    "body_name": "Booster Raptor side crown",
+    "radius": 136.154,
+    "top_radius": 190.615,
+    "height": 158.846,
     "base": [
+     -508.308,
+     0,
+     2119.462
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "Booster Raptor side crown ribs",
+    "length": 65.354,
+    "width": 27.231,
+    "height": 149.769,
+    "center": [
+     -339.477,
+     0,
+     2198.885
+    ],
+    "operation": "join",
+    "targets": [
+     "Booster Raptor side crown"
+    ]
+   }
+  },
+  {
+   "command": "solid.pattern.circular",
+   "params": {
+    "name": "Booster Raptor side crown ribs ring",
+    "features": [
+     "Booster Raptor side crown ribs"
+    ],
+    "count": 20,
+    "axis": {
+     "origin": [
+      -508.308,
+      0,
+      0
+     ],
+     "dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor side cap",
+    "body_name": "Booster Raptor side cap",
+    "radius": 195.154,
+    "height": 31.769,
+    "base": [
+     -508.308,
+     0.0,
+     2273.769
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor side turret",
+    "body_name": "Booster Raptor side turret",
+    "radius": 108.923,
+    "height": 86.231,
+    "base": [
+     -508.308,
+     0.0,
+     2301.0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor side turret cap",
+    "body_name": "Booster Raptor side turret cap",
+    "radius": 90.769,
+    "height": 31.769,
+    "base": [
+     -508.308,
+     0.0,
+     2382.692
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Booster Raptor oval manifold path",
+    "plane": {
+     "origin": [
+      0.0,
+      0.0,
+      1933.385
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -698.923,
+      -190.615
+     ],
+     [
+      281.385,
+      -190.615
+     ],
+     [
+      281.385,
+      190.615
+     ],
+     [
+      -698.923,
+      190.615
+     ]
+    ],
+    "closed": true
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l1",
+    "b": "l2",
+    "radius": 172.462
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l2",
+    "b": "l3",
+    "radius": 172.462
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l3",
+    "b": "l4",
+    "radius": 172.462
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l4",
+    "b": "l1",
+    "radius": 172.462
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "name": "Booster Raptor oval manifold",
+    "body_name": "Booster Raptor oval manifold",
+    "path_sketch": "Booster Raptor oval manifold path",
+    "path": [
+     "l1",
+     "a1",
+     "l2",
+     "a2",
+     "l3",
+     "a3",
+     "l4",
+     "a4"
+    ],
+    "diameter": 90.769,
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Booster Raptor side elbow path",
+    "plane": {
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -508.308,
+      1597.538
+     ],
+     [
+      -508.308,
+      1279.846
+     ],
+     [
+      -272.308,
+      1279.846
+     ]
+    ],
+    "closed": false
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l1",
+    "b": "l2",
+    "radius": 136.154
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "name": "Booster Raptor side elbow",
+    "body_name": "Booster Raptor side elbow",
+    "path_sketch": "Booster Raptor side elbow path",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 154.308,
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor cross-over duct",
+    "body_name": "Booster Raptor cross-over duct",
+    "radius": 63.538,
+    "height": 299.538,
+    "base": [
+     -408.462,
+     -54.462,
+     2078.615
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Booster Raptor front tube 1 path",
+    "plane": {
+     "origin": [
+      0.0,
+      -195.154,
+      0.0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -426.615,
+      1978.769
+     ],
+     [
+      -236.0,
+      1906.154
+     ],
+     [
+      -54.462,
+      1715.538
+     ]
+    ],
+    "closed": false
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l1",
+    "b": "l2",
+    "radius": 127.077
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "name": "Booster Raptor front tube 1",
+    "body_name": "Booster Raptor front tube 1",
+    "path_sketch": "Booster Raptor front tube 1 path",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 63.538,
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Booster Raptor front tube 2 path",
+    "plane": {
+     "origin": [
+      0.0,
+      -254.154,
+      0.0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      -426.615,
+      1915.231
+     ],
+     [
+      -236.0,
+      1842.615
+     ],
+     [
+      -54.462,
+      1652.0
+     ]
+    ],
+    "closed": false
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l1",
+    "b": "l2",
+    "radius": 127.077
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "name": "Booster Raptor front tube 2",
+    "body_name": "Booster Raptor front tube 2",
+    "path_sketch": "Booster Raptor front tube 2 path",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 63.538,
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Booster Raptor back duct path",
+    "plane": {
+     "origin": [
+      -508.308,
+      0.0,
+      2196.615
+     ],
+     "x_dir": [
+      0.728304,
+      0.230476,
+      -0.645333
+     ],
+     "y_dir": [
+      -0.301709,
+      0.9534,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      272.308,
+      208.769
+     ],
+     [
+      708.0,
+      208.769
+     ],
+     [
+      984.585,
+      0.0
+     ]
+    ],
+    "closed": false
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l1",
+    "b": "l2",
+    "radius": 226.923
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l2",
+    "b": "l3",
+    "radius": 226.923
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "name": "Booster Raptor back duct",
+    "body_name": "Booster Raptor back duct",
+    "path_sketch": "Booster Raptor back duct path",
+    "path": [
+     "l1",
+     "a1",
+     "l2",
+     "a2",
+     "l3"
+    ],
+    "diameter": 127.077,
+    "operation": "new"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "name": "Booster Raptor side line path",
+    "plane": {
+     "origin": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "x_dir": [
+      1,
+      0,
+      0
+     ],
+     "y_dir": [
+      0,
+      0,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "command": "sketch.line",
+   "params": {
+    "points": [
+     [
+      283.2,
+      1211.769
+     ],
+     [
+      283.2,
+      2251.077
+     ],
+     [
+      136.154,
+      2360.0
+     ]
+    ],
+    "closed": false
+   }
+  },
+  {
+   "command": "sketch.fillet",
+   "params": {
+    "a": "l1",
+    "b": "l2",
+    "radius": 81.692
+   }
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.pipe",
+   "params": {
+    "name": "Booster Raptor side line",
+    "body_name": "Booster Raptor side line",
+    "path_sketch": "Booster Raptor side line path",
+    "path": [
+     "l1",
+     "a1",
+     "l2"
+    ],
+    "diameter": 45.385,
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.cylinder",
+   "params": {
+    "name": "Booster Raptor side line sleeve",
+    "body_name": "Booster Raptor side line sleeve",
+    "radius": 36.308,
+    "height": 81.692,
+    "base": [
+     283.2,
+     0.0,
+     1833.538
+    ],
+    "operation": "new"
+   }
+  },
+  {
+   "command": "solid.combine",
+   "params": {
+    "name": "Booster Raptor join",
+    "target": "Booster Raptor chamber",
+    "tools": [
+     "Booster Raptor nozzle bell",
+     "Booster Raptor nozzle manifold",
+     "Booster Raptor chamber ring low",
+     "Booster Raptor chamber ring high",
+     "Booster Raptor main powerhead",
+     "Booster Raptor main flange 1",
+     "Booster Raptor main flange 2",
+     "Booster Raptor main cap",
+     "Booster Raptor gimbal shaft",
+     "Booster Raptor gimbal block",
+     "Booster Raptor side pump lower",
+     "Booster Raptor side flange 1",
+     "Booster Raptor side flange 2",
+     "Booster Raptor side pump ring",
+     "Booster Raptor side crown",
+     "Booster Raptor side cap",
+     "Booster Raptor side turret",
+     "Booster Raptor side turret cap",
+     "Booster Raptor oval manifold",
+     "Booster Raptor side elbow",
+     "Booster Raptor cross-over duct",
+     "Booster Raptor front tube 1",
+     "Booster Raptor front tube 2",
+     "Booster Raptor back duct",
+     "Booster Raptor side line",
+     "Booster Raptor side line sleeve"
+    ],
+    "operation": "join",
+    "touching": "one_body"
+   }
+  },
+  {
+   "command": "body.rename",
+   "params": {
+    "body": "Booster Raptor chamber",
+    "name": "Booster Raptor"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "Booster Raptor C place",
+    "bodies": [
+     "Booster Raptor"
+    ],
+    "angle": "270 deg",
+    "translate": [
      0.0,
      700.0,
-     0
+     "booster_engine_recess - 100 mm - 2768.462 mm"
     ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
+    "copy": true,
+    "body_name": "Booster Raptor C"
    }
   },
   {
-   "command": "solid.cone",
+   "command": "solid.move",
    "params": {
-    "name": "Booster bell 2",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -606.218,
-     -350.0,
-     0
+    "name": "Booster Raptor M place",
+    "bodies": [
+     "Booster Raptor"
     ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 3",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     606.218,
-     -350.0,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 4",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
+    "angle": "18 deg",
+    "translate": [
      2282.536,
      741.641,
-     0
+     "booster_engine_recess - 100 mm - 2768.462 mm"
     ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
+    "copy": true,
+    "body_name": "Booster Raptor M"
+   }
+  },
+  {
+   "command": "solid.move",
+   "params": {
+    "name": "Booster Raptor place",
+    "bodies": [
+     "Booster Raptor"
+    ],
+    "angle": "9 deg",
+    "translate": [
+     3782.846,
+     599.144,
+     "booster_engine_recess - 100 mm - 2768.462 mm"
     ]
    }
   },
   {
-   "command": "solid.cone",
+   "command": "solid.pattern.circular",
    "params": {
-    "name": "Booster bell 5",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     1410.685,
-     1941.641,
-     0
+    "name": "Booster Raptor C ring",
+    "bodies": [
+     "Booster Raptor C"
     ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
+    "axis": "Z",
+    "count": 3
    }
   },
   {
-   "command": "solid.cone",
+   "command": "solid.pattern.circular",
    "params": {
-    "name": "Booster bell 6",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     0.0,
-     2400.0,
-     0
+    "name": "Booster Raptor M ring",
+    "bodies": [
+     "Booster Raptor M"
     ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
+    "axis": "Z",
+    "count": 10
    }
   },
   {
-   "command": "solid.cone",
+   "command": "solid.pattern.circular",
    "params": {
-    "name": "Booster bell 7",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -1410.685,
-     1941.641,
-     0
+    "name": "Booster Raptor ring",
+    "bodies": [
+     "Booster Raptor"
     ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 8",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -2282.536,
-     741.641,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 9",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -2282.536,
-     -741.641,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 10",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -1410.685,
-     -1941.641,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 11",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -0.0,
-     -2400.0,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 12",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     1410.685,
-     -1941.641,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 13",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     2282.536,
-     -741.641,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 14",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     3674.201,
-     581.936,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 15",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     3314.544,
-     1688.845,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 16",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     2630.437,
-     2630.437,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 17",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     1688.845,
-     3314.544,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 18",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     581.936,
-     3674.201,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 19",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -581.936,
-     3674.201,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 20",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -1688.845,
-     3314.544,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 21",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -2630.437,
-     2630.437,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 22",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -3314.544,
-     1688.845,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 23",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -3674.201,
-     581.936,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 24",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -3674.201,
-     -581.936,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 25",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -3314.544,
-     -1688.845,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 26",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -2630.437,
-     -2630.437,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 27",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -1688.845,
-     -3314.544,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 28",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     -581.936,
-     -3674.201,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 29",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     581.936,
-     -3674.201,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 30",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     1688.845,
-     -3314.544,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 31",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     2630.437,
-     -2630.437,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 32",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     3314.544,
-     -1688.845,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
-   }
-  },
-  {
-   "command": "solid.cone",
-   "params": {
-    "name": "Booster bell 33",
-    "radius": 575,
-    "top_radius": 260,
-    "height": "engine_bay_depth - 100 mm",
-    "base": [
-     3674.201,
-     -581.936,
-     0
-    ],
-    "operation": "join",
-    "targets": [
-     "Booster engines"
-    ]
+    "axis": "Z",
+    "count": 20
    }
   },
   {
@@ -1541,7 +2242,40 @@
    "params": {
     "bodies": [
      "Booster engines",
-     "Ship engines"
+     "Ship engines",
+     "Booster Raptor C",
+     "Booster Raptor C (2)",
+     "Booster Raptor C (3)",
+     "Booster Raptor M",
+     "Booster Raptor M (2)",
+     "Booster Raptor M (3)",
+     "Booster Raptor M (4)",
+     "Booster Raptor M (5)",
+     "Booster Raptor M (6)",
+     "Booster Raptor M (7)",
+     "Booster Raptor M (8)",
+     "Booster Raptor M (9)",
+     "Booster Raptor M (10)",
+     "Booster Raptor",
+     "Booster Raptor (2)",
+     "Booster Raptor (3)",
+     "Booster Raptor (4)",
+     "Booster Raptor (5)",
+     "Booster Raptor (6)",
+     "Booster Raptor (7)",
+     "Booster Raptor (8)",
+     "Booster Raptor (9)",
+     "Booster Raptor (10)",
+     "Booster Raptor (11)",
+     "Booster Raptor (12)",
+     "Booster Raptor (13)",
+     "Booster Raptor (14)",
+     "Booster Raptor (15)",
+     "Booster Raptor (16)",
+     "Booster Raptor (17)",
+     "Booster Raptor (18)",
+     "Booster Raptor (19)",
+     "Booster Raptor (20)"
     ],
     "color": "#3d4045"
    }
@@ -2244,7 +2978,7 @@
    "command": "solid.cylinder",
    "params": {
     "name": "Launch mount opening",
-    "radius": "vehicle_diameter / 2 - 500 mm",
+    "radius": "vehicle_diameter / 2 - 30 mm",
     "height": "6002 mm",
     "base": [
      0,

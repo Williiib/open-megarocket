@@ -689,7 +689,7 @@
    "command": "solid.cylinder",
    "params": {
     "name": "Launch mount opening",
-    "radius": "vehicle_diameter / 2 - 500 mm",
+    "radius": "vehicle_diameter / 2 - 30 mm",
     "height": "6002 mm",
     "base": [
      0,

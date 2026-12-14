@@ -20,7 +20,7 @@ Work comes from GitHub issues: `good first issue`, `help wanted`, the milestones
 
 ```bash
 python3 scripts/check_dimensions.py
-python3 cad/stack/build_starship_v3.py && python3 cad/ground/tower/build_pad2_tower.py
+python3 cad/engines/build_raptor.py && python3 cad/stack/build_starship_v3.py && python3 cad/ground/tower/build_pad2_tower.py
 git diff --exit-code -- '*.json'        # generated scripts must already be committed
 node --test scripts/community/bot.test.js   # only if you changed scripts/community/
 ```

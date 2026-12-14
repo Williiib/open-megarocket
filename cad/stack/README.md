@@ -9,15 +9,16 @@ The first detailed prototype of the whole stack. It is outer shape only, built f
 | File | What |
 |---|---|
 | `starship-v3.sc` | SolidCraft source with parameters |
-| `starship-v3.json` | Command script that rebuilds it from scratch (93 steps) |
+| `starship-v3.json` | Command script that rebuilds it from scratch (141 steps) |
 | `starship-v3/*.json` | The same script split into build stages |
 | `build_starship_v3.py` | Generates the scripts from the reference file. Run it after changing a reference value |
-| `starship-v3.png`, `starship-v3-upper.png` | Renders |
+| `starship-v3/booster-engine-placements.json` | Where each of the 33 booster Raptors sits (written by the generator, used by `scripts/instance_glb_engines.py`) |
+| `starship-v3.png`, `starship-v3-upper.png`, `booster-raptors.png`, `booster-raptors-bottom.png` | Renders |
 
-What it contains (14 bodies):
+What it contains (47 bodies):
 
 - **Booster:**
-  - 9 m hull with a recessed aft skirt holding **33 engine bells**: 3 centre, 10 middle ring, 20 outer ring
+  - 9 m hull with a recessed aft skirt and **33 Raptor engines** hanging below it (`cad/engines/raptor.py`, scaled to a 1180 mm exit): 3 centre, 10 middle ring, 20 outer ring
   - integrated **hot-stage ring** with 20 vents
   - **3 lattice grid fins** at 90°/180°/270°, with the open side towards the tower (+X)
 - **Ship:**
